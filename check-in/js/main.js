@@ -26,15 +26,15 @@
  * shape checks, cooldown, single-flight, debounce — exists for battery and for
  * the operator's eyes. The one-time guarantee is a unique index in Postgres.
  */
-import { captureCapability, clearCapability, newNonce } from './session.js?v=20261012c';
-import { checkIn, resolveAccess, searchCheckins } from './backend.js?v=20261012c';
-import { describeCameraError, startCamera, stopCamera } from './camera.js?v=20261012c';
-import { createDecoder, createScanGate, isPassShape } from './decode.js?v=20261012c';
+import { captureCapability, clearCapability, newNonce } from './session.js?v=20261221a';
+import { checkIn, resolveAccess, searchCheckins } from './backend.js?v=20261221a';
+import { describeCameraError, startCamera, stopCamera } from './camera.js?v=20261221a';
+import { createDecoder, createScanGate, isPassShape } from './decode.js?v=20261221a';
 import {
     describeCounter, describeResult, describeHistoryRow, historyEmptyText,
-    shouldStopCamera, isTerminalStatus,
-} from './ui.js?v=20261012c';
-import { createStaleGuard, debounce, normalizeQuery } from './history.js?v=20261012c';
+    shouldStopCamera, isTerminalStatus, timeOf,
+} from './ui.js?v=20261221a';
+import { createStaleGuard, debounce, normalizeQuery } from './history.js?v=20261221a';
 
 var DECODE_INTERVAL_MS = 125; // ~8 decode attempts/second.
 var SEARCH_DEBOUNCE_MS = 300;
@@ -130,12 +130,6 @@ function fatal(title, detail, retryable) {
     el('fatalRetryBtn').hidden = !retryable;
     showPanel('fatal');
     stopScanning();
-}
-
-function timeOf(iso) {
-    try {
-        return new Date(iso).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-    } catch (_) { return ''; }
 }
 
 function updateCounter(result) {

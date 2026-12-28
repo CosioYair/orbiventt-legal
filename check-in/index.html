@@ -18,7 +18,7 @@
          guarantees it cannot leak through a Referer header on any navigation. -->
     <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="light">
     <!-- ENV-SPECIFIC: deployment base path. Rewritten to "/" on promotion. -->
     <base href="/">
     <!-- PERMANENT, both environments. An operational door tool has no business
@@ -29,16 +29,18 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <title>Scanner · Orbiventt</title>
 
-    <link rel="stylesheet" href="check-in/css/scanner.css?v=20261012c">
+    <!-- SHARED. The Orbiventt design tokens: one file for the whole site. -->
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261221a">
+    <link rel="stylesheet" href="check-in/css/scanner.css?v=20261221a">
 
     <!-- ENV-SPECIFIC. The single environment boundary for the whole site. -->
-    <script src="env.js?v=20261012c"></script>
+    <script src="env.js?v=20261221a"></script>
     <!-- VENDORED DECODER, loaded as a classic script because it is a UMD build
          that assigns `window.jsQR`. BarcodeDetector is absent from the entire
          iOS platform (Safari and Chrome there are both WebKit), so this is a
          first-class decode path, not a fallback. Apache-2.0; see
          check-in/js/vendor/jsqr-LICENSE.txt. -->
-    <script src="check-in/js/vendor/jsqr.js?v=20261012c"></script>
+    <script src="check-in/js/vendor/jsqr.js?v=20261221a"></script>
 </head>
 <body>
 
@@ -85,8 +87,10 @@
                 <button type="button" class="scanner__close" id="historyFromScanBtn">Ingresos</button>
                 <!-- Cerrar = STOP THE CAMERA. It never forgets the
                      authorization: the capability survives in sessionStorage
-                     and Reanudar scanner continues without the original URL. -->
-                <button type="button" class="scanner__close" id="closeBtn">Cerrar scanner</button>
+                     and Reanudar scanner continues without the original URL.
+                     It closes this full screen, so it is the app's round icon
+                     action; its words stay for screen readers. -->
+                <button type="button" class="icon-btn" id="closeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Cerrar scanner</span></button>
             </div>
         </div>
 
@@ -116,6 +120,6 @@
         <div id="historyResults" class="history-list"></div>
     </section>
 
-    <script type="module" src="check-in/js/main.js?v=20261012c"></script>
+    <script type="module" src="check-in/js/main.js?v=20261221a"></script>
 </body>
 </html>

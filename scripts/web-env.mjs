@@ -56,6 +56,12 @@ export const SHARED_FILES = [
  * lands, so template/section/asset files never need listing one by one.
  */
 export const SHARED_DIRS = [
+  // The design system: the tokens every page links (assets/css/tokens.css),
+  // the static-page stylesheet that reads them, and the self-hosted fonts.
+  // SHARED so the two deployments can never wear different palettes, and so a
+  // promotion never ships HTML whose stylesheet stayed behind.
+  'assets/css',
+  'assets/fonts',
   'invitation',
   // The public web scanner. SHARED for the same reason as the invitation
   // renderer: production must run the same decision code, and the capability
@@ -136,7 +142,7 @@ export const PROD_ONLY_PATHS = [
  * crawlers on the invitation's public URL; this one fingerprints the CODE for
  * browsers on asset URLs. They share a letter and nothing else.
  */
-export const WEB_BUILD = '20261012c';
+export const WEB_BUILD = '20261221a';
 
 export const DEV_SUPABASE_REF = 'lehwxjbjlehsdkqxlzrb';
 export const PROD_SUPABASE_REF = 'lehwxjbjlehsdkqxlzrb';

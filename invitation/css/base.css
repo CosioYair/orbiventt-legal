@@ -42,6 +42,34 @@
     --inv-radius: 14px;
 }
 
+/* ── The Orbiventt frame ────────────────────────────────────────────────── */
+/* When the page ends in its controlled state (not available, incomplete,
+ * failed) there is no invitation and no template on screen: what the guest
+ * sees is Orbiventt itself, so it wears the site's own look, from the shared
+ * tokens (assets/css/tokens.css, linked before this file). The selector
+ * outranks a template's `:root.tpl-*` block on purpose, so a state can never
+ * be drawn half in a template's palette.
+ *
+ * The LOADING state is deliberately left neutral: it is what a guest sees for
+ * a moment before the invitation, and it must not flash a second look.
+ * A browser without :has() simply keeps the neutral defaults above. */
+:root:has(#invitation-state:not([hidden])) {
+    --inv-bg: var(--orb-bg);
+    --inv-surface: var(--orb-surface);
+    --inv-ink: var(--orb-text);
+    --inv-muted: var(--orb-text-muted);
+    --inv-accent: var(--orb-brand);
+    --inv-accent-ink: var(--orb-brand-text);
+    --inv-line: var(--orb-border);
+    --inv-font-display: var(--orb-font-display);
+    --inv-font-body: var(--orb-font-body);
+    /* The site's one phone gutter, so the state lines up with every other
+     * Orbiventt page. No template is on screen in this state. */
+    --inv-gutter: var(--orb-gutter);
+    color-scheme: light;
+    font-synthesis: style;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -220,26 +248,63 @@ a { color: var(--inv-accent-ink); }
 
 @keyframes inv-spin { to { transform: rotate(360deg); } }
 
-.inv-loading__text { color: var(--inv-muted); margin: 0; }
+/* Orbiventt is talking here, not the design, so the sentence is the site's
+ * body role (Hanken). The ground and the spinner stay neutral on purpose. */
+.inv-loading__text { color: var(--inv-muted); margin: 0; font: var(--orb-type-body); }
 
+/* The state is Orbiventt talking (there is no invitation on screen), so its
+ * words are the app's roles even where :has() is missing: titleL for the
+ * title, body for the sentence. */
 .inv-state__title {
-    font-family: var(--inv-font-display);
-    font-weight: 400;
-    font-size: 1.5rem;
+    font: var(--orb-type-title-l);
+    letter-spacing: var(--orb-track-title-l);
     margin: 0 0 0.75rem;
 }
 
-.inv-state__body { color: var(--inv-muted); margin: 0 0 1.75rem; }
+.inv-state__body { color: var(--inv-muted); margin: 0 0 1.75rem; font: var(--orb-type-body); }
 .inv-state__actions { margin: 0; }
+
+/* The state's Orbiventt dress: the logo, a title in the display face and the
+ * site's one primary button. The logo is a registered mark with light
+ * lettering: it is never recoloured, so on the light page it sits on the
+ * deep-violet chip (as in the app and on the rest of the site). */
+.inv-state__logo {
+    display: block; width: 240px; max-width: 70%; height: auto; margin: 0 auto 2rem;
+    padding: var(--orb-space-3) var(--orb-space-5);
+    border-radius: var(--orb-radius-lg);
+    background: var(--orb-logo-chip);
+}
+:root:has(#invitation-state:not([hidden])) .inv-state { padding-top: 3rem; padding-bottom: 2rem; }
+:root:has(#invitation-state:not([hidden])) .inv-state__mark { display: none; }
+/* The app's primary button: a full-width 52 px gradient pill with the sheen
+ * and the glass rim, white label — the same as every primary on the site. */
+:root:has(#invitation-state:not([hidden])) .inv-state .inv-btn {
+    display: flex;
+    width: 100%;
+    min-height: var(--orb-btn-h-lg);
+    padding: var(--orb-space-2) var(--orb-btn-pad-lg);
+    border: 1px solid var(--orb-primary-rim);
+    border-radius: var(--orb-btn-radius);
+    background: var(--orb-primary-sheen), var(--orb-gradient-primary);
+    color: var(--orb-on-primary);
+    box-shadow: none;
+    font: var(--orb-type-button-lg);
+    letter-spacing: 0;
+}
+:root:has(#invitation-state:not([hidden])) .inv-state .inv-btn:hover { filter: brightness(1.06); transform: none; }
+:root:has(#invitation-state:not([hidden])) .inv-state .inv-btn:active { opacity: 0.85; }
+:root:has(#invitation-state:not([hidden])) :focus-visible { outline-color: var(--orb-focus); }
 
 /* ── Footer ─────────────────────────────────────────────────────────────── */
 .inv-footer {
     padding: 2rem var(--inv-gutter) 2.75rem;
     text-align: center;
     color: var(--inv-muted);
-    font-size: 0.8rem;
+    font-size: 0.875rem;
 }
 .inv-footer p { margin: 0; }
+/* A 44 px tall target for the one link in the footer. */
+.inv-footer a { display: inline-block; padding: 0.75rem 0.25rem; }
 
 /* ── noscript ───────────────────────────────────────────────────────────── */
 .inv-noscript {
@@ -252,19 +317,18 @@ a { color: var(--inv-accent-ink); }
 /* ── Environment marker ─────────────────────────────────────────────────── */
 /* Shared markup and styles in both deployments; only env.js can reveal it, so
  * production is structurally unable to show it. Same contract as 404.html. */
+/* It is Orbiventt's label, not the design's: the site's uppercase mono
+ * status role, whatever template is on screen. */
 .env-badge {
     position: fixed;
-    top: 0; right: 0;
+    top: env(safe-area-inset-top); right: env(safe-area-inset-right);
     z-index: 999;
-    padding: 0.2rem 0.6rem;
+    padding: 2px 8px;
     border-bottom-left-radius: 8px;
-    background: #EC4899;
-    color: #fff;
-    font-family: var(--inv-font-body);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    opacity: 0.85;
+    background: var(--orb-warn);
+    color: var(--orb-bg);
+    font: var(--orb-type-status);
+    letter-spacing: var(--orb-track-status);
     pointer-events: none;
 }
 
